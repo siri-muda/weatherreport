@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Report Analysis Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head
+  >
+  <body>
+    <div id="app" class="app">
+      <aside class="sidebar glass">
+        <div class="brand">
+          
+          <div class="brand__logo">WX</div>
+          <div>
+            <h1>Weather Analytics</h1>
+            <p>Operational Insights</p>
+          </div>
+        </div>
+
+        <nav class="sidebar__nav">
+          <button class="nav-item nav-item--active" data-target="weatherCards">Overview</button>
+          <button class="nav-item" data-target="forecastSection">Forecast</button>
+          <button class="nav-item" data-target="historicalSection">Historical</button>
+          <button class="nav-item" data-target="insightsSection">Insights</button>
+        </nav>
+
+        <section class="panel">
+          <h3>Favorites</h3>
+          <div id="favoritesList" class="chips chips--stacked"></div>
+          <button id="addFavoriteBtn" class="btn btn--outline btn--full">Add Current City</button>
+        </section>
+
+        <section class="panel">
+          <h3>Recent Searches</h3>
+          <div id="historyList" class="chips chips--stacked"></div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <header id="headerRoot" class="topbar glass"></header>
+
+        <section id="statusSection" class="status hidden"></section>
+
+        <section id="emptyState" class="empty-state glass">
+          <h2>Search a city to start weather analysis</h2>
+          <p>Get current conditions, 7-day trend, historical patterns, and automated climate insights.</p>
+        </section>
+
+        <section id="dashboardContent" class="hidden">
+          <div id="weatherCards" class="cards-grid"></div>
+
+          <section id="forecastSection" class="glass section">
+            <div class="section__head">
+              <h2>Hourly Forecast</h2>
+              <span>Next 24 hours</span>
+            </div>
+            <div id="hourlyForecast" class="forecast-row"></div>
+          </section>
+
+          <section class="glass section">
+            <div class="section__head">
+              <h2>7-Day Outlook</h2>
+              <span>Temperature and rainfall probability</span>
+            </div>
+            <div id="dailyForecast" class="forecast-list"></div>
+          </section>
+
+          <section id="historicalSection" class="charts-grid">
+            <article class="glass section chart-card">
+              <div class="chart-card__head">
+                <h3>Temperature Trend</h3>
+              </div>
+              <canvas id="tempChart"></canvas>
+            </article>
+            <article class="glass section chart-card">
+              <div class="chart-card__head">
+                <h3>Humidity Trend</h3>
+              </div>
+              <canvas id="humidityChart"></canvas>
+            </article>
+            <article class="glass section chart-card">
+              <div class="chart-card__head">
+                <h3>Wind Speed Analysis</h3>
+              </div>
+              <canvas id="windChart"></canvas>
+            </article>
+            <article class="glass section chart-card">
+              <div class="chart-card__head">
+                <h3>Rainfall Analysis</h3>
+              </div>
+              <canvas id="rainChart"></canvas>
+            </article>
+          </section>
+
+          <section id="insightsSection" class="glass section">
+            <div class="section__head">
+              <h2>Smart Insights</h2>
+              <span>Automated weather intelligence</span>
+            </div>
+            <ul id="insightsList" class="insights-list"></ul>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
